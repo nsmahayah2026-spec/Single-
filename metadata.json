@@ -1,0 +1,6 @@
+{
+  "name": "Single Mother — ألعابنا",
+  "description": "منصة ألعاب تفاعلية وممتعة للأمهات، تتضمن لعبة افتحي الخزنة وألعاب ذكاء وتحديات يومية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17142f">
+<title>افتحي الخزنة | لعبة الليلة</title>
+<style>
+:root{--bg:#15132b;--panel:#211e40;--gold:#ffd166;--mint:#9ce8d1;--pink:#ff8fab;--text:#fff9ee;--muted:#c7c2dc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 10%,#40346b 0,transparent 32%),radial-gradient(circle at 90% 85%,#4a244f 0,transparent 30%),var(--bg);padding:22px}
+.wrap{max-width:850px;margin:auto}.top{text-align:center;padding:22px 10px 12px}.eyebrow{color:var(--mint);font-weight:bold;letter-spacing:1px}.hero{font-size:clamp(34px,7vw,62px);margin:10px 0;color:var(--gold);text-shadow:0 5px 25px #ffbd4a55}.sub{color:var(--muted);line-height:1.8;margin:auto;max-width:620px}.chest{font-size:76px;filter:drop-shadow(0 8px 15px #0008);margin:8px}.panel{background:#211e40eF;border:1px solid #ffffff20;border-radius:24px;padding:22px;box-shadow:0 18px 55px #0005;margin:18px 0}.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}.pill{border:1px solid #ffffff26;border-radius:99px;padding:8px 13px;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.num{border:1px solid #ffffff26;background:linear-gradient(145deg,#39315f,#242143);color:var(--gold);border-radius:18px;min-height:94px;font-size:34px;font-weight:bold;cursor:pointer;transition:.2s;box-shadow:inset 0 1px #ffffff20}.num span{display:block;color:#d8d1f2;font-size:12px;font-weight:normal;margin-top:5px}.num:hover{transform:translateY(-4px);border-color:var(--gold)}.num:disabled{opacity:.4;cursor:default;transform:none}.hidden{display:none}.question{font-size:22px;line-height:1.8;margin:10px 0 18px}.answerrow{display:flex;gap:10px;flex-wrap:wrap}.answerrow input{flex:1;min-width:190px;border-radius:12px;border:1px solid #ffffff30;background:#17152f;color:white;padding:14px;font-size:17px;outline:none}.btn{border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:bold;cursor:pointer;background:var(--gold);color:#28203b}.btn.secondary{background:#39345f;color:white;border:1px solid #ffffff30}.feedback{margin-top:14px;padding:14px;border-radius:12px;line-height:1.7;background:#17152f;color:var(--mint)}.muted{color:var(--muted);font-size:14px;line-height:1.8}.scorebar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mint);font-weight:bold}.progress{height:8px;background:#ffffff18;border-radius:99px;overflow:hidden;margin-top:12px}.progress div{height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:0;transition:.3s}.footer{text-align:center;color:#aaa4c5;font-size:12px;padding:18px}.final{font-size:24px;color:var(--gold);text-align:center;line-height:1.8}.rules li{margin:9px 0;color:var(--muted);line-height:1.7}@media(max-width:520px){body{padding:12px}.panel{padding:17px}.grid{gap:9px}.num{min-height:82px}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="eyebrow">🌙 تحدّي الليلة</div>
+<div class="chest">🔐</div>
+<h1 class="hero">افتحي الخزنة!</h1>
+<p class="sub">اختاري رقمًا، حلّي اللغز، واجمعي النقاط. ستة أقفال تفصلنا عن لقب <b style="color:#ffd166">ملكة فك الشفرات</b> 🏆</p>
+<div class="steps"><span class="pill">🧠 ألغاز ذكاء</span><span class="pill">⭐ نقطة لكل إجابة صحيحة</span><span class="pill">🏆 سؤال نهائي بنقطتين</span></div>
+</header>
+<section class="panel" id="start">
+<h2 style="color:var(--mint);margin-top:0">طريقة اللعب</h2>
+<ul class="rules"><li>اختاري رقمًا من الأرقام الستة لفتح لغزه.</li><li>اكتبي إجابتك واضغطي «تحقّق من الإجابة».</li><li>لكل لغز محاولة واحدة؛ وبعدها تظهر الإجابة الصحيحة.</li><li>اجمعي النقاط، ثم انتقلي للسؤال النهائي.</li></ul>
+<button class="btn" onclick="begin()">يلا نبدأ! ✨</button>
+</section>
+<section class="panel hidden" id="game">
+<div class="scorebar"><span>⭐ نقاطك: <b id="score">0</b></span><span>🔓 الأقفال: <b id="done">0</b> / 6</span></div><div class="progress"><div id="bar"></div></div>
+<h2 style="text-align:center;color:var(--gold);margin-bottom:4px">اختاري قفلًا</h2><p class="muted" style="text-align:center;margin-top:0">كل رقم يخفي لغزًا مختلفًا… اختاري بحذر!</p>
+<div class="grid" id="numbers">
+<button class="num" onclick="openPuzzle(0)">1<span>القفل الأول</span></button>
+<button class="num" onclick="openPuzzle(1)">2<span>القفل الثاني</span></button>
+<button class="num" onclick="openPuzzle(2)">3<span>القفل الثالث</span></button>
+<button class="num" onclick="openPuzzle(3)">4<span>القفل الرابع</span></button>
+<button class="num" onclick="openPuzzle(4)">5<span>القفل الخامس</span></button>
+<button class="num" onclick="openPuzzle(5)">6<span>القفل السادس</span></button>
+</div>
+<div id="challenge" class="hidden" style="margin-top:22px;border-top:1px solid #ffffff20;padding-top:18px">
+<div class="eyebrow" id="lockname">القفل</div><div class="question" id="question"></div>
+<div class="answerrow"><input id="answer" placeholder="اكتبي إجابتك هنا..." autocomplete="off"><button class="btn" id="check" onclick="checkAnswer()">تحقّق من الإجابة</button></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<button class="btn secondary hidden" id="back" onclick="backToGrid()" style="margin-top:12px">العودة للأقفال</button>
+</div>
+</section>
+<section class="panel hidden" id="bonus">
+<div class="eyebrow">✨ القفل الأخير — نقطتان إضافيتان</div><h2 style="color:var(--gold)">السؤال النهائي</h2>
+<div class="question">معكِ 10 شموع مشتعلة، أطفأتِ 3 منها. بعد فترة، كم شمعة ستتبقى؟</div>
+<div class="answerrow"><input id="bonusAnswer" placeholder="كم شمعة؟"><button class="btn" onclick="checkBonus()">إرسال الإجابة</button></div><div id="bonusFeedback" class="feedback hidden"></div>
+</section>
+<section class="panel hidden" id="result"><div class="chest">🏆</div><div class="final">أحسنتِ يا ملكة فك الشفرات!</div><p style="text-align:center">نتيجتك النهائية: <b id="finalScore" style="color:var(--gold)">0</b> من 8 نقاط</p><p class="muted" style="text-align:center">خدي لقطة شاشة لنتيجتك وشاركيها في المجموعة. أعلى نتيجة تفوز بلقب الليلة!</p><button class="btn" onclick="location.reload()">العبِي من جديد</button></section>
+<div class="footer">Single Mother • مساحة للذكاء والمرح والمشاركة 💜</div>
+</div>
+<script>
+const puzzles=[
+{q:"شيء كلما أخذتِ منه كبر، ما هو؟",answers:["الحفرة"],explain:"الحفرة؛ كلما أخذنا منها ترابًا اتسعت وكبرت."},
+{q:"ما الرقم التالي في السلسلة: 2، 6، 12، 20، 30، ؟",answers:["42"],explain:"الإجابة 42؛ الفروق بين الأرقام هي 4 ثم 6 ثم 8 ثم 10، وبعدها 12."},
+{q:"أم عندها 4 بنات، وكل بنت لها أخ واحد. كم عدد أولاد الأم؟",answers:["5","خمسة"],explain:"خمسة أطفال: أربع بنات وأخ واحد مشترك بينهن."},
+{q:"لديكِ 3 مفاتيح خارج غرفة مغلقة، وداخلها لمبة واحدة. يمكنك دخول الغرفة مرة واحدة فقط. كيف تعرفين أي مفتاح يشغّل اللمبة؟",answers:[""],explain:"شغّلي المفتاح الأول دقائق ثم أطفئيه، وشغّلي الثاني، وادخلي الغرفة. اللمبة المضيئة للثاني، والمطفأة الدافئة للأول، والمطفأة الباردة للثالث."},
+{q:"في سباق، تجاوزتِ المتسابقة التي في المركز الثاني. بقيتِ في المركز الكام؟",answers:["الثاني","2","المركز الثاني"],explain:"المركز الثاني؛ لأنكِ أخذتِ مكان المتسابقة التي كانت في المركز الثاني."},
+{q:"معكِ 8 كرات متطابقة، واحدة أثقل من الباقي. ما أقل عدد من الوزنات بميزان كفتين لتحديدها؟",answers:["2","وزنتان","وزنتين"],explain:"وزنتان: زني 3 مقابل 3. إذا تساوتا فالثقيلة بين الكرتين المتبقيتين وتُحسم بوزنة. وإذا اختلفتا، زني كرتين من الثلاث الأثقل؛ إن تساوتا فالثالثة هي الأثقل، وإلا فالأثقل ظاهرة."}
+];
+let score=0,done=new Set(),current=-1,attempted=false,bonusDone=false;
+function begin(){document.getElementById('start').classList.add('hidden');document.getElementById('game').classList.remove('hidden')}
+function openPuzzle(i){if(done.has(i))return;current=i;attempted=false;document.getElementById('challenge').classList.remove('hidden');document.getElementById('lockname').textContent='🔐 القفل رقم '+(i+1);document.getElementById('question').textContent=puzzles[i].q;document.getElementById('answer').value='';document.getElementById('feedback').classList.add('hidden');document.getElementById('back').classList.add('hidden');document.getElementById('check').disabled=false;document.getElementById('answer').disabled=false;document.getElementById('check').textContent='تحقّق من الإجابة';document.getElementById('answer').focus()}
+function normalize(s){return s.trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/[ة]/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,'')}
+function checkAnswer(){if(attempted)return;const val=normalize(document.getElementById('answer').value);if(!val){document.getElementById('answer').focus();return}attempted=true;let correct=false;if(current===3){correct=val.includes('الاول')&&val.includes('الثاني')&&val.includes('حرار') }else{correct=puzzles[current].answers.some(a=>normalize(a)===val)}
+if(correct)score++;done.add(current);showFeedback(correct,puzzles[current].explain);document.querySelectorAll('.num')[current].disabled=true;updateScore()}
+function showFeedback(correct,explain){const f=document.getElementById('feedback');f.classList.remove('hidden');f.innerHTML=(correct?'🎉 إجابة صحيحة! نقطة لكِ.':'💡 محاولة جميلة!')+'<br>'+explain;document.getElementById('check').disabled=true;document.getElementById('answer').disabled=true;document.getElementById('back').classList.remove('hidden')}
+function backToGrid(){document.getElementById('challenge').classList.add('hidden');if(done.size===6){document.getElementById('bonus').classList.remove('hidden');document.getElementById('bonus').scrollIntoView({behavior:'smooth'})}}
+function updateScore(){document.getElementById('score').textContent=score;document.getElementById('done').textContent=done.size;document.getElementById('bar').style.width=(done.size/6*100)+'%'}
+function checkBonus(){if(bonusDone)return;const v=normalize(document.getElementById('bonusAnswer').value);const f=document.getElementById('bonusFeedback');f.classList.remove('hidden');if(['3','ثلاث','ثلاثه'].includes(v)){score+=2;f.textContent='ممتاز! إجابة صحيحة، حصلتِ على نقطتين إضافيتين.'}else{f.textContent='الإجابة الصحيحة: 3 شموع؛ لأن الشموع التي بقيت مشتعلة ستحترق، أما الثلاث المطفأة فستبقى.'}bonusDone=true;document.getElementById('finalScore').textContent=score;setTimeout(()=>{document.getElementById('result').classList.remove('hidden');document.getElementById('result').scrollIntoView({behavior:'smooth'})},900)}
+</script>
+</body></html>
